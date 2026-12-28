@@ -56,7 +56,7 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
             window?.title = tab.label
         }
         window.delegate = self
-        window.title = "AirStats Settings"
+        window.title = "AirStats 设置"
         window.styleMask = [.titled, .closable, .miniaturizable, .fullSizeContentView]
         window.isReleasedWhenClosed = false
 
@@ -249,12 +249,12 @@ struct SettingsRootView: View {
                     // and nothing happened when VoiceOver activated them.
                     .accessibilityLabel(item.label)
                     .accessibilityAddTraits(item == tab ? [.isSelected, .isButton] : .isButton)
-                    .accessibilityHint("Show \(item.label) settings")
+                    .accessibilityHint("显示“\(item.label)”设置")
                 }
             }
             .padding(Design.Space.m)
         }
-        .accessibilityLabel("Settings sections")
+        .accessibilityLabel("设置分区")
     }
 
     private var windowWidth: CGFloat { SettingsRootView.windowSize.width }

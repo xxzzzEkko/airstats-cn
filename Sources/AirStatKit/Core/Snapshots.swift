@@ -83,9 +83,9 @@ public enum MemoryPressureLevel: Int, Sendable, Equatable, Hashable, Codable, Co
 
     public var label: String {
         switch self {
-        case .normal: return "Normal"
-        case .warning: return "Warning"
-        case .critical: return "Critical"
+        case .normal: return "正常"
+        case .warning: return "警告"
+        case .critical: return "危急"
         }
     }
 }
@@ -185,7 +185,7 @@ public struct GPUDevice: Sendable, Equatable, Hashable, Identifiable {
     }
 
     /// What to call this device's memory in the UI.
-    public var memoryLabel: String { hasUnifiedMemory ? "Memory" : "VRAM" }
+    public var memoryLabel: String { hasUnifiedMemory ? "内存" : "显存" }
 }
 
 public struct GPUSnapshot: Sendable, Equatable {
@@ -212,12 +212,12 @@ public enum ConnectionType: String, Sendable, Equatable, Hashable, Codable {
     public var label: String {
         switch self {
         case .wifi: return "Wi-Fi"
-        case .ethernet: return "Ethernet"
-        case .cellular: return "Cellular"
+        case .ethernet: return "以太网"
+        case .cellular: return "蜂窝网络"
         case .vpn: return "VPN"
-        case .loopback: return "Loopback"
-        case .other: return "Other"
-        case .none: return "Offline"
+        case .loopback: return "本地环回"
+        case .other: return "其他"
+        case .none: return "离线"
         }
     }
 }
@@ -505,10 +505,10 @@ public enum ThermalPressure: Int, Sendable, Equatable, Hashable, Codable, Compar
 
     public var label: String {
         switch self {
-        case .nominal: return "Nominal"
-        case .fair: return "Fair"
-        case .serious: return "Serious"
-        case .critical: return "Critical"
+        case .nominal: return "正常"
+        case .fair: return "一般"
+        case .serious: return "严重"
+        case .critical: return "危急"
         }
     }
 }
@@ -584,11 +584,11 @@ public enum ProcessSortKey: String, Sendable, Equatable, Hashable, Codable, Case
     public var label: String {
         switch self {
         case .cpu: return "CPU"
-        case .memory: return "Memory"
-        case .energy: return "Energy"
-        case .diskIO: return "Disk"
-        case .networkIO: return "Network"
-        case .name: return "Name"
+        case .memory: return "内存"
+        case .energy: return "能耗"
+        case .diskIO: return "磁盘"
+        case .networkIO: return "网络"
+        case .name: return "名称"
         case .pid: return "PID"
         }
     }

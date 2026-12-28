@@ -317,7 +317,7 @@ public struct UnavailableNote: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Unavailable. \(failure.message)")
+        .accessibilityLabel("不可用。\(failure.message)")
     }
 
     private var symbol: String {

@@ -105,13 +105,13 @@ public final class SettingsStore {
         /// than one of these.
         public var label: String {
             switch self {
-            case .general: return "General"
-            case .menuBar: return "Menu Bar"
-            case .charts: return "Charts"
-            case .desktopWidget: return "Desktop Widget"
-            case .notifications: return "Notifications"
-            case .shortcuts: return "Shortcuts"
-            case .theme: return "Colors"
+            case .general: return "通用"
+            case .menuBar: return "菜单栏"
+            case .charts: return "图表"
+            case .desktopWidget: return "桌面小组件"
+            case .notifications: return "通知"
+            case .shortcuts: return "快捷键"
+            case .theme: return "颜色"
             }
         }
     }
@@ -190,13 +190,13 @@ public final class SettingsStore {
         } catch {
             if let backupData = try? Data(contentsOf: backup),
                let decoded = try? JSONDecoder().decode(Settings.self, from: backupData) {
-                return (sanitize(decoded), "Settings file was unreadable; restored the previous version.")
+                return (sanitize(decoded), "设置文件无法读取，已恢复上一版本。")
             }
             // Preserve the unreadable file for the user rather than deleting it.
             let quarantine = url.deletingLastPathComponent()
                 .appendingPathComponent("settings.corrupt-\(Int(Date().timeIntervalSince1970)).json")
             try? FileManager.default.moveItem(at: url, to: quarantine)
-            return (Settings(), "Settings file was unreadable and has been reset. The old file was kept at \(quarantine.lastPathComponent).")
+            return (Settings(), "设置文件无法读取，已重置为默认设置。旧文件已保留为 \(quarantine.lastPathComponent)。")
         }
     }
 

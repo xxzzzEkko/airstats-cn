@@ -375,7 +375,7 @@ enum HistoryAxis {
     /// and thirds of the shipped spans are all whole seconds.
     static func labels(span: TimeInterval, end: Date) -> [String] {
         marks.map { mark in
-            if mark >= 1 { return "now" }
+            if mark >= 1 { return "现在" }
             if span >= 7_200 {
                 return clock(end.addingTimeInterval(-span * (1 - mark)))
             }
@@ -390,7 +390,7 @@ enum HistoryAxis {
     /// "-5m", "-3:20", "-40s": how long before now a point on the axis is.
     static func relative(_ offset: TimeInterval) -> String {
         let seconds = Int((-offset).rounded())
-        guard seconds > 0 else { return "now" }
+        guard seconds > 0 else { return "现在" }
         if seconds < 60 { return "-\(seconds)s" }
         let minutes = seconds / 60
         let rest = seconds % 60

@@ -23,8 +23,8 @@ public enum TemperatureUnit: String, Sendable, Codable, CaseIterable, Equatable,
 
     public var label: String {
         switch self {
-        case .celsius: return "Celsius (°C)"
-        case .fahrenheit: return "Fahrenheit (°F)"
+        case .celsius: return "摄氏度（°C）"
+        case .fahrenheit: return "华氏度（°F）"
         }
     }
     public var suffix: String {
@@ -42,8 +42,8 @@ public enum NetworkRateUnit: String, Sendable, Codable, CaseIterable, Equatable,
 
     public var label: String {
         switch self {
-        case .bytes: return "Bytes per second (MB/s)"
-        case .bits: return "Bits per second (Mbps)"
+        case .bytes: return "字节/秒（MB/s）"
+        case .bits: return "比特/秒（Mbps）"
         }
     }
 }
@@ -57,8 +57,8 @@ public enum ByteUnitStyle: String, Sendable, Codable, CaseIterable, Equatable, H
 
     public var label: String {
         switch self {
-        case .binary: return "Binary (1 GB = 1024 MB)"
-        case .decimal: return "Decimal (1 GB = 1000 MB)"
+        case .binary: return "二进制（1 GB = 1024 MB）"
+        case .decimal: return "十进制（1 GB = 1000 MB）"
         }
     }
     public var base: Double { self == .binary ? 1024 : 1000 }
@@ -69,9 +69,9 @@ public enum AppearanceMode: String, Sendable, Codable, CaseIterable, Equatable, 
 
     public var label: String {
         switch self {
-        case .system: return "Match System"
-        case .light: return "Light"
-        case .dark: return "Dark"
+        case .system: return "跟随系统"
+        case .light: return "浅色"
+        case .dark: return "深色"
         }
     }
 }
@@ -91,23 +91,23 @@ public enum MenuBarMetric: String, Sendable, Codable, CaseIterable, Equatable, H
 
     public var label: String {
         switch self {
-        case .cpuUsage: return "CPU Usage"
-        case .cpuTemperature: return "CPU Temperature"
-        case .cpuFrequency: return "CPU Frequency"
-        case .memoryUsage: return "Memory Usage"
-        case .memoryPressure: return "Memory Pressure"
-        case .gpuUsage: return "GPU Usage"
-        case .networkThroughput: return "Network (Up & Down)"
-        case .networkUpload: return "Network Upload"
-        case .networkDownload: return "Network Download"
-        case .diskActivity: return "Disk Activity"
-        case .diskFree: return "Disk Free"
-        case .diskUsage: return "Disk Usage"
-        case .battery: return "Battery"
-        case .batteryTime: return "Battery Time Remaining"
-        case .systemPower: return "System Power"
-        case .fanSpeed: return "Fan Speed"
-        case .uptime: return "Uptime"
+        case .cpuUsage: return "CPU 使用率"
+        case .cpuTemperature: return "CPU 温度"
+        case .cpuFrequency: return "CPU 频率"
+        case .memoryUsage: return "内存使用率"
+        case .memoryPressure: return "内存压力"
+        case .gpuUsage: return "GPU 使用率"
+        case .networkThroughput: return "网络（上传和下载）"
+        case .networkUpload: return "网络上传"
+        case .networkDownload: return "网络下载"
+        case .diskActivity: return "磁盘活动"
+        case .diskFree: return "磁盘剩余空间"
+        case .diskUsage: return "磁盘使用率"
+        case .battery: return "电池"
+        case .batteryTime: return "电池剩余时间"
+        case .systemPower: return "整机功耗"
+        case .fanSpeed: return "风扇转速"
+        case .uptime: return "运行时间"
         }
     }
 
@@ -183,14 +183,14 @@ public enum MenuBarDisplayStyle: String, Sendable, Codable, CaseIterable, Equata
 
     public var label: String {
         switch self {
-        case .text: return "Text"
-        case .graph: return "Graph"
-        case .textAndGraph: return "Text & Graph"
-        case .iconAndText: return "Icon & Text"
-        case .battery: return "Battery Indicator"
-        case .statusDot: return "Status Dot"
-        case .bar: return "Compact Bar"
-        case .stackedPair: return "Stacked Pair"
+        case .text: return "文字"
+        case .graph: return "图表"
+        case .textAndGraph: return "文字和图表"
+        case .iconAndText: return "图标和文字"
+        case .battery: return "电池指示器"
+        case .statusDot: return "状态圆点"
+        case .bar: return "紧凑条形"
+        case .stackedPair: return "双行堆叠"
         }
     }
 
@@ -340,14 +340,14 @@ public enum PanelModule: String, Sendable, Codable, CaseIterable, Equatable, Has
     public var label: String {
         switch self {
         case .cpu: return "CPU"
-        case .memory: return "Memory"
+        case .memory: return "内存"
         case .gpu: return "GPU"
-        case .network: return "Network"
-        case .disk: return "Disk"
-        case .battery: return "Battery"
-        case .thermal: return "Temperature"
-        case .processes: return "Top Processes"
-        case .system: return "System"
+        case .network: return "网络"
+        case .disk: return "磁盘"
+        case .battery: return "电池"
+        case .thermal: return "温度"
+        case .processes: return "进程排行"
+        case .system: return "系统"
         }
     }
 
@@ -470,9 +470,9 @@ public enum ChartStyle: String, Sendable, Codable, CaseIterable, Equatable, Hash
 
     public var label: String {
         switch self {
-        case .line: return "Line"
-        case .filledLine: return "Filled Line"
-        case .bars: return "Bars"
+        case .line: return "折线"
+        case .filledLine: return "填充折线"
+        case .bars: return "柱状"
         }
     }
 }
@@ -529,11 +529,11 @@ public enum DesktopWidgetCorner: String, Sendable, Codable, CaseIterable, Equata
 
     public var label: String {
         switch self {
-        case .topLeft: return "Top Left"
-        case .topRight: return "Top Right"
-        case .bottomLeft: return "Bottom Left"
-        case .bottomRight: return "Bottom Right"
-        case .free: return "Custom Position"
+        case .topLeft: return "左上角"
+        case .topRight: return "右上角"
+        case .bottomLeft: return "左下角"
+        case .bottomRight: return "右下角"
+        case .free: return "自定义位置"
         }
     }
 }
@@ -555,17 +555,17 @@ public enum DesktopWidgetDepth: String, Sendable, Codable, CaseIterable, Equatab
 
     public var label: String {
         switch self {
-        case .aboveEverything: return "Above Everything"
-        case .withWindows: return "With Other Windows"
-        case .wallpaper: return "On the Wallpaper"
+        case .aboveEverything: return "悬浮于所有窗口之上"
+        case .withWindows: return "与其他窗口同级"
+        case .wallpaper: return "位于壁纸层"
         }
     }
 
     public var detail: String {
         switch self {
-        case .aboveEverything: return "Stays visible over full-screen apps."
-        case .withWindows: return "A normal floating window."
-        case .wallpaper: return "Behind every window, on the desktop picture."
+        case .aboveEverything: return "在全屏应用之上仍然可见。"
+        case .withWindows: return "普通浮动窗口。"
+        case .wallpaper: return "位于所有窗口之后，贴在壁纸上。"
         }
     }
 }
@@ -676,13 +676,13 @@ public enum ThresholdMetric: String, Sendable, Codable, CaseIterable, Equatable,
 
     public var label: String {
         switch self {
-        case .cpuUsage: return "Sustained CPU usage above"
-        case .memoryPressure: return "Memory pressure above"
-        case .diskFree: return "Startup disk free space below"
-        case .batteryLow: return "Battery drops below"
-        case .batteryFull: return "Battery reaches"
-        case .cpuTemperature: return "CPU temperature above"
-        case .thermalPressure: return "Thermal pressure reaches"
+        case .cpuUsage: return "CPU 使用率持续高于"
+        case .memoryPressure: return "内存压力高于"
+        case .diskFree: return "启动磁盘剩余空间低于"
+        case .batteryLow: return "电量低于"
+        case .batteryFull: return "电量达到"
+        case .cpuTemperature: return "CPU 温度高于"
+        case .thermalPressure: return "散热压力达到"
         }
     }
 
@@ -811,10 +811,10 @@ public enum ShortcutAction: String, Sendable, Codable, CaseIterable, Equatable, 
 
     public var label: String {
         switch self {
-        case .togglePanel: return "Show / Hide Panel"
-        case .toggleDesktopWidget: return "Show / Hide Desktop Widget"
-        case .toggleMenuBarItem: return "Show / Hide Menu Bar Item"
-        case .openSettings: return "Open Settings"
+        case .togglePanel: return "显示/隐藏面板"
+        case .toggleDesktopWidget: return "显示/隐藏桌面小组件"
+        case .toggleMenuBarItem: return "显示/隐藏菜单栏图标"
+        case .openSettings: return "打开设置"
         }
     }
 }

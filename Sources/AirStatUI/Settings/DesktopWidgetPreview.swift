@@ -76,14 +76,14 @@ struct DesktopWidgetPreview: View {
                 .fill(.quaternary.opacity(0.5))
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Desktop Widget preview")
+        .accessibilityLabel("桌面小组件预览")
         .accessibilityValue(accessibilityValue)
     }
 
     private var accessibilityValue: String {
-        let names = desktopWidget.modules.map(\.label).joined(separator: ", ")
-        let layout = desktopWidget.isCompact ? "compact" : "expanded"
-        return "\(names). \(layout), \(Int(desktopWidget.width.rounded())) points wide, "
-            + "\(Int((desktopWidget.opacity * 100).rounded())) percent opaque"
+        let names = desktopWidget.modules.map(\.label).joined(separator: "、")
+        let layout = desktopWidget.isCompact ? "紧凑布局" : "展开布局"
+        return "\(names)。\(layout)，宽 \(Int(desktopWidget.width.rounded())) 点，"
+            + "不透明度 \(Int((desktopWidget.opacity * 100).rounded()))%"
     }
 }

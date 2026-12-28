@@ -147,8 +147,8 @@ public final class GlobalHotKeyCenter {
     /// worse outcome than losing a binding the user has to record again anyway.
     private func reportUnavailable(_ shortcut: AirStatKit.KeyboardShortcut, for action: ShortcutAction) {
         let display = ShortcutDisplay.string(for: shortcut)
-        pendingReport = "\(display) is already claimed by macOS or another app, "
-            + "so it was not assigned to \(action.label). Record a different combination."
+        pendingReport = "\(display) 已被 macOS 或其他应用占用，"
+            + "因此未能分配给“\(action.label)”。请录制其他组合键。"
         settings.update { $0.shortcuts.bindings[action] = nil }
     }
 
@@ -164,9 +164,9 @@ public final class GlobalHotKeyCenter {
         pendingReport = nil
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Shortcut Unavailable"
+        alert.messageText = "快捷键不可用"
         alert.informativeText = message
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: "好")
         alert.runModal()
     }
 

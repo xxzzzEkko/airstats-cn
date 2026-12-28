@@ -48,7 +48,7 @@ public final class PublicIPFetcher: @unchecked Sendable {
 
     /// Said in place of an address while the feature is off, so the panel can leave the
     /// row out entirely instead of drawing an empty field.
-    public static let disabledMessage = "Public IP lookup is off"
+    public static let disabledMessage = "未开启公网 IP 查询"
 
     private let transport: PublicIPTransport
     private let lock = NSLock()
@@ -153,20 +153,20 @@ public final class PublicIPFetcher: @unchecked Sendable {
 
     static func interpret(data: Data?, response: URLResponse?, error: Error?) -> MetricState<String> {
         if let error {
-            return .failure(.failed("could not reach the lookup service: \(error.localizedDescription)"))
+            return .failure(.failed("无法连接查询服务：\(error.localizedDescription)"))
         }
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            return .failure(.failed("the lookup service answered HTTP \(http.statusCode)"))
+            return .failure(.failed("查询服务返回 HTTP \(http.statusCode)"))
         }
         guard let data, let text = String(data: data, encoding: .utf8) else {
-            return .failure(.failed("the lookup service returned no address"))
+            return .failure(.failed("查询服务未返回地址"))
         }
         // A captive portal answers every request with its own login page, and a 200 of
         // HTML is the usual shape of that. Nothing reaches the panel unless it parses
         // as an address.
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard isIPAddress(trimmed) else {
-            return .failure(.failed("the reply was not an IP address"))
+            return .failure(.failed("响应内容不是 IP 地址"))
         }
         return .value(trimmed)
     }

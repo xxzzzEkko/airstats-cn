@@ -41,7 +41,7 @@ enum ShortcutDisplay {
     static func keyName(for shortcut: AirStatKit.KeyboardShortcut) -> String {
         if let named = namedKeys[shortcut.keyCode] { return named }
         let characters = shortcut.characters.trimmingCharacters(in: .whitespacesAndNewlines)
-        if characters.isEmpty { return "Key \(shortcut.keyCode)" }
+        if characters.isEmpty { return "键 \(shortcut.keyCode)" }
         return characters.uppercased()
     }
 
@@ -83,12 +83,12 @@ struct ShortcutRecorderField: View {
                         .font(.body.monospacedDigit())
                         .frame(minWidth: 96)
                 }
-                .accessibilityLabel("\(action.label) shortcut")
+                .accessibilityLabel("\(action.label)快捷键")
                 .accessibilityValue(accessibleValue)
                 .accessibilityHint(isRecording
-                    ? "Press the key combination to assign, or press Escape to cancel"
-                    : "Activate, then press a key combination")
-                .help(isRecording ? "Press a key combination. Escape cancels." : "Click to record a shortcut")
+                    ? "按下要分配的组合键，或按 Escape 取消"
+                    : "先激活，再按下组合键")
+                .help(isRecording ? "按下组合键。按 Escape 取消。" : "点击以录制快捷键")
 
                 Button {
                     clear()
@@ -98,8 +98,8 @@ struct ShortcutRecorderField: View {
                 .buttonStyle(.borderless)
                 .foregroundStyle(Design.Palette.tertiaryText)
                 .disabled(shortcut == nil)
-                .help("Remove this shortcut")
-                .accessibilityLabel("Remove the \(action.label) shortcut")
+                .help("移除此快捷键")
+                .accessibilityLabel("移除“\(action.label)”快捷键")
             }
             if let rejection {
                 Text(rejection)
@@ -111,14 +111,14 @@ struct ShortcutRecorderField: View {
     }
 
     private var fieldTitle: String {
-        if isRecording { return "Recording…" }
-        guard let shortcut else { return "Record Shortcut" }
+        if isRecording { return "正在录制…" }
+        guard let shortcut else { return "录制快捷键" }
         return ShortcutDisplay.string(for: shortcut)
     }
 
     private var accessibleValue: String {
-        if isRecording { return "Recording" }
-        guard let shortcut else { return "None" }
+        if isRecording { return "正在录制" }
+        guard let shortcut else { return "无" }
         return ShortcutDisplay.accessibleString(for: shortcut)
     }
 
@@ -167,7 +167,7 @@ struct ShortcutRecorderField: View {
         guard !flags.intersection(significant).isEmpty else {
             // A bare key, or Shift plus a key, would fire while the user is typing
             // anywhere on the system.
-            rejection = "Include ⌘, ⌃ or ⌥."
+            rejection = "请包含 ⌘、⌃ 或 ⌥。"
             return
         }
 

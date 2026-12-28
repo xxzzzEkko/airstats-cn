@@ -63,7 +63,7 @@ struct DesktopWidgetRootView: View {
         .animation(Design.Motion.respectingAccessibility(Design.Motion.hover),
                    value: layout?.isGrabbable ?? false)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("AirStats desktop widget")
+        .accessibilityLabel("AirStats 桌面小组件")
     }
 
     private var shape: RoundedRectangle {
@@ -241,9 +241,9 @@ private struct DesktopWidgetModuleView: View {
             var readout = DesktopWidgetReadout(module: module, value: formatter.percent(cpu.total.busy))
             readout.fraction = cpu.total.busy
             readout.details = [
-                DesktopWidgetDetail("user", "User", formatter.percent(cpu.total.user)),
-                DesktopWidgetDetail("system", "System", formatter.percent(cpu.total.system)),
-                DesktopWidgetDetail("load", "Load", formatter.fixed(cpu.loadAverage.one, decimals: 2)),
+                DesktopWidgetDetail("user", "用户", formatter.percent(cpu.total.user)),
+                DesktopWidgetDetail("system", "系统", formatter.percent(cpu.total.system)),
+                DesktopWidgetDetail("load", "负载", formatter.fixed(cpu.loadAverage.one, decimals: 2)),
             ]
             return readout
         }
@@ -254,10 +254,10 @@ private struct DesktopWidgetModuleView: View {
             var readout = DesktopWidgetReadout(module: module, value: formatter.percent(memory.usedFraction))
             readout.fraction = memory.usedFraction
             readout.details = [
-                DesktopWidgetDetail("used", "Used",
-                              "\(formatter.memory(memory.usedBytes)) of \(formatter.memory(memory.totalBytes))"),
-                DesktopWidgetDetail("pressure", "Pressure", formatter.percent(memory.pressureFraction)),
-                DesktopWidgetDetail("swap", "Swap", formatter.memory(memory.swapUsedBytes)),
+                DesktopWidgetDetail("used", "已用",
+                              "\(formatter.memory(memory.usedBytes)) / \(formatter.memory(memory.totalBytes))"),
+                DesktopWidgetDetail("pressure", "压力", formatter.percent(memory.pressureFraction)),
+                DesktopWidgetDetail("swap", "交换空间", formatter.memory(memory.swapUsedBytes)),
             ]
             return readout
         }
@@ -274,7 +274,7 @@ private struct DesktopWidgetModuleView: View {
             if let device, let used = device.vramUsedBytes, let total = device.vramTotalBytes, total > 0 {
                 readout.details = [
                     DesktopWidgetDetail("vram", device.memoryLabel,
-                                  "\(formatter.memory(used)) of \(formatter.memory(total))"),
+                                  "\(formatter.memory(used)) / \(formatter.memory(total))"),
                 ]
             }
             return readout
@@ -290,11 +290,11 @@ private struct DesktopWidgetModuleView: View {
                 module: module,
                 value: "↓ " + formatter.networkRate(network.downloadBytesPerSecond))
             var details = [
-                DesktopWidgetDetail("up", "Upload", formatter.networkRate(network.uploadBytesPerSecond)),
-                DesktopWidgetDetail("type", "Link", network.connectionType.label),
+                DesktopWidgetDetail("up", "上传", formatter.networkRate(network.uploadBytesPerSecond)),
+                DesktopWidgetDetail("type", "连接方式", network.connectionType.label),
             ]
             if let ssid = network.wifi?.ssid {
-                details.append(DesktopWidgetDetail("ssid", "Network", ssid))
+                details.append(DesktopWidgetDetail("ssid", "网络", ssid))
             }
             readout.details = details
             return readout
@@ -309,12 +309,12 @@ private struct DesktopWidgetModuleView: View {
                 value: root.map { formatter.percent($0.usedFraction) } ?? MetricFormatter.unavailable)
             readout.fraction = root?.usedFraction
             readout.details = [
-                DesktopWidgetDetail("read", "Read", formatter.diskRate(disk.readBytesPerSecond)),
-                DesktopWidgetDetail("write", "Write", formatter.diskRate(disk.writeBytesPerSecond)),
+                DesktopWidgetDetail("read", "读取", formatter.diskRate(disk.readBytesPerSecond)),
+                DesktopWidgetDetail("write", "写入", formatter.diskRate(disk.writeBytesPerSecond)),
             ]
             if let root {
                 readout.details.insert(
-                    DesktopWidgetDetail("free", "Free", formatter.storage(root.freeBytes)), at: 0)
+                    DesktopWidgetDetail("free", "剩余", formatter.storage(root.freeBytes)), at: 0)
             }
             return readout
         }
@@ -327,7 +327,7 @@ private struct DesktopWidgetModuleView: View {
                 // substitute, and an em dash when even that is unavailable.
                 var readout = DesktopWidgetReadout(module: module, value: formatter.watts(power.systemWatts))
                 readout.details = [
-                    DesktopWidgetDetail("source", "Source", power.isPluggedIn ? "AC power" : "Unknown"),
+                    DesktopWidgetDetail("source", "电源", power.isPluggedIn ? "电源适配器" : "未知"),
                 ]
                 return readout
             }
@@ -335,30 +335,30 @@ private struct DesktopWidgetModuleView: View {
                                          value: formatter.percentValue(percentage))
             readout.fraction = percentage / 100
             readout.details = [
-                DesktopWidgetDetail("state", "Status", batteryCaption(power)),
-                DesktopWidgetDetail("power", "Draw", formatter.watts(power.batteryWatts)),
+                DesktopWidgetDetail("state", "状态", batteryCaption(power)),
+                DesktopWidgetDetail("power", "功耗", formatter.watts(power.batteryWatts)),
             ]
             return readout
         }
     }
 
     private func batteryCaption(_ power: PowerSnapshot) -> String {
-        if power.isFullyCharged { return "Fully charged" }
+        if power.isFullyCharged { return "已充满" }
         if power.isCharging {
-            guard let full = power.timeToFull else { return "Charging" }
-            return "\(formatter.duration(full)) to full"
+            guard let full = power.timeToFull else { return "充电中" }
+            return "\(formatter.duration(full)) 后充满"
         }
         guard let empty = power.timeToEmpty else {
-            return power.isPluggedIn ? "Plugged in" : "On battery"
+            return power.isPluggedIn ? "已接通电源" : "使用电池"
         }
-        return "\(formatter.duration(empty)) left"
+        return "剩余 \(formatter.duration(empty))"
     }
 
     private var thermalReadout: MetricState<DesktopWidgetReadout> {
         engine.thermal.map { thermal in
             var readout = DesktopWidgetReadout(module: module,
                                          value: formatter.temperature(thermal.cpuCelsius))
-            readout.details = [DesktopWidgetDetail("pressure", "Pressure", thermal.pressure.label)]
+            readout.details = [DesktopWidgetDetail("pressure", "散热压力", thermal.pressure.label)]
             if let fan = thermal.fans.first {
                 readout.details.append(DesktopWidgetDetail("fan", fan.name, formatter.rpm(fan.currentRPM)))
             }
@@ -385,9 +385,9 @@ private struct DesktopWidgetModuleView: View {
         engine.system.map { system in
             var readout = DesktopWidgetReadout(module: module, value: formatter.uptime(system.uptime))
             readout.details = [
-                DesktopWidgetDetail("chip", "Chip", system.chipName),
+                DesktopWidgetDetail("chip", "芯片", system.chipName),
                 DesktopWidgetDetail("os", system.osName, system.osVersion),
-                DesktopWidgetDetail("host", "Host", system.computerName),
+                DesktopWidgetDetail("host", "主机", system.computerName),
             ]
             return readout
         }
@@ -437,7 +437,7 @@ private struct DesktopWidgetHeaderRow: View {
         .modifier(FailureHelp(failure: failure))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(readout.title)
-        .accessibilityValue(failure.map { "Unavailable. \($0.message)" } ?? readout.value ?? "")
+        .accessibilityValue(failure.map { "不可用。\($0.message)" } ?? readout.value ?? "")
     }
 }
 

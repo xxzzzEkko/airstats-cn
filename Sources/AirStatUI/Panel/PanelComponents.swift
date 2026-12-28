@@ -239,7 +239,7 @@ struct PanelCopyRow: View {
 
     var body: some View {
         Button(action: copy) {
-            ReadoutRow(label, showsCopied ? "Copied" : value)
+            ReadoutRow(label, showsCopied ? "已拷贝" : value)
                 .background(
                     RoundedRectangle(cornerRadius: Design.Radius.control, style: .continuous)
                         .fill(isHovering ? Design.Palette.track : .clear)
@@ -263,8 +263,8 @@ struct PanelCopyRow: View {
             showsCopied = false
         }
         .accessibilityLabel(label)
-        .accessibilityValue(showsCopied ? "Copied" : value)
-        .accessibilityHint("Copies the value")
+        .accessibilityValue(showsCopied ? "已拷贝" : value)
+        .accessibilityHint("拷贝此值")
     }
 
     private func copy() {

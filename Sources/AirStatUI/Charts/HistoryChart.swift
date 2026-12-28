@@ -97,7 +97,7 @@ public struct HistoryChart: View {
                 .padding(.top, Design.Space.xxs)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(module.key.label) history")
+        .accessibilityLabel("\(module.key.label)历史记录")
         .accessibilityValue(summary(window))
     }
 
@@ -256,7 +256,7 @@ public struct HistoryChart: View {
         .overlay(alignment: .bottomLeading) { floorLabel(window) }
         .overlay {
             if window.isEmpty {
-                SwiftUI.Text(window.range == .day ? "Collecting the day…" : "Collecting samples…")
+                SwiftUI.Text(window.range == .day ? "正在收集今日数据…" : "正在收集样本…")
                     .font(Design.Text.micro)
                     .foregroundStyle(Design.Palette.tertiaryText)
                     .accessibilityHidden(true)
@@ -438,32 +438,32 @@ public struct HistoryChart: View {
         if let scrub {
             lead.append(scrubReadout(scrub, in: window))
         } else if window.range == .day, window.collectedSpan < window.span - 3_600 {
-            lead.append("since \(HistoryAxis.clock(window.end.addingTimeInterval(-window.collectedSpan)))")
+            lead.append("自 \(HistoryAxis.clock(window.end.addingTimeInterval(-window.collectedSpan))) 起")
         }
         let prefix = lead.isEmpty ? "" : lead.joined() + separator
         guard window.supportsTrend else {
             // Too few points for a trend: the peak alone on a derived scale, since it
             // is what says how tall the plot is, and otherwise just the lead.
             guard window.scale.isDerived else { return [lead.joined()] }
-            let peak = "peak \(window.string(window.scale.peak, using: formatter))"
+            let peak = "峰值 \(window.string(window.scale.peak, using: formatter))"
             return [prefix + peak, lead.joined()]
         }
         let primary = window.primary
-        let average = "avg \(window.string(primary.average, using: formatter))"
-        let maximum = "max \(window.string(primary.maximum, using: formatter))"
+        let average = "平均 \(window.string(primary.average, using: formatter))"
+        let maximum = "最大 \(window.string(primary.maximum, using: formatter))"
         let explained = primary.peakNote.map { "\(maximum) \($0)" } ?? maximum
         var tiers: [String]
         if let secondary = window.secondary {
-            let other = "\(module.secondaryGlyph) avg \(window.string(secondary.average, using: formatter))"
-                + "  max \(window.string(secondary.maximum, using: formatter))"
-            let otherMax = "\(module.secondaryGlyph) max \(window.string(secondary.maximum, using: formatter))"
+            let other = "\(module.secondaryGlyph) 平均 \(window.string(secondary.average, using: formatter))"
+                + "  最大 \(window.string(secondary.maximum, using: formatter))"
+            let otherMax = "\(module.secondaryGlyph) 最大 \(window.string(secondary.maximum, using: formatter))"
             tiers = [
                 "\(prefix)\(module.glyph) \(average)  \(maximum)   \(other)",
                 "\(prefix)\(module.glyph) \(maximum)   \(otherMax)",
                 "\(prefix)\(maximum)",
             ]
         } else {
-            let minimum = "min \(window.string(primary.minimum, using: formatter))"
+            let minimum = "最小 \(window.string(primary.minimum, using: formatter))"
             tiers = [
                 "\(prefix)\(minimum)  \(average)  \(explained)",
                 "\(prefix)\(average)  \(explained)",
@@ -479,7 +479,7 @@ public struct HistoryChart: View {
     private func scrubReadout(_ scrub: Scrub, in window: Window) -> String {
         var parts = [window.timeLabel(at: scrub.fraction)]
         guard let column = scrub.column else {
-            parts.append("no samples")
+            parts.append("暂无样本")
             return parts.joined(separator: "  ")
         }
         if window.secondary != nil {
@@ -491,31 +491,31 @@ public struct HistoryChart: View {
             parts.append(window.string(column.mean, using: formatter))
         }
         if window.shade != nil, let shade = scrub.shade {
-            parts.append(shade.mean >= Self.shadeThreshold ? "on power" : "on battery")
+            parts.append(shade.mean >= Self.shadeThreshold ? "使用电源" : "使用电池")
         }
         if let note = column.note { parts.append(note) }
         return parts.joined(separator: "  ")
     }
 
     private func summary(_ window: Window) -> String {
-        let over = window.range == .day ? "the last 24 hours" : ChartCaption.window(window.span)
-        guard !window.isEmpty else { return "No history yet over \(over)." }
+        let over = window.range == .day ? "过去 24 小时" : ChartCaption.window(window.span)
+        guard !window.isEmpty else { return "暂无历史记录（\(over)）。" }
         func sentence(_ label: String, _ track: Track) -> String {
             var text = label
-            if let last = track.last { text += ": now \(window.string(last, using: formatter))" }
+            if let last = track.last { text += "：当前 \(window.string(last, using: formatter))" }
             if track.supportsTrend {
-                text += ", average \(window.string(track.average, using: formatter))"
-                text += ", range \(window.string(track.minimum, using: formatter))"
-                text += " to \(window.string(track.maximum, using: formatter))"
+                text += "，平均 \(window.string(track.average, using: formatter))"
+                text += "，范围 \(window.string(track.minimum, using: formatter))"
+                text += " 至 \(window.string(track.maximum, using: formatter))"
             }
-            if let note = track.peakNote { text += ", highest while \(note) led" }
+            if let note = track.peakNote { text += "，峰值时 \(note) 领先" }
             return text
         }
-        var text = sentence("\(module.key.label) over \(over)", window.primary)
+        var text = sentence("\(module.key.label)（\(over)）", window.primary)
         if let secondary = module.secondary, let track = window.secondary {
-            text += ". " + sentence(secondary.label, track)
+            text += "。" + sentence(secondary.label, track)
         }
-        return text + "."
+        return text + "。"
     }
 }
 
@@ -527,7 +527,7 @@ struct HistoryRangePicker: View {
     var body: some View {
         QuietSegmentedControl(selection: $range,
                               options: [(.recent, recentLabel), (.day, "24h")],
-                              accessibilityLabel: "Range")
+                              accessibilityLabel: "范围")
     }
 }
 
@@ -712,7 +712,7 @@ public struct HistorySilhouette: View {
         }
         .frame(height: height)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(minutes.key.label), last 24 hours")
+        .accessibilityLabel("\(minutes.key.label)，过去 24 小时")
         .accessibilityValue(summary)
     }
 
@@ -724,11 +724,11 @@ public struct HistorySilhouette: View {
     }
 
     private var summary: String {
-        guard !minutes.isEmpty else { return "No history yet." }
+        guard !minutes.isEmpty else { return "暂无历史记录。" }
         let format = ChartValueFormat.standard(for: minutes.key)
-        return "average \(format.string(minutes.average, using: formatter)), range "
-            + "\(format.string(minutes.minimum, using: formatter)) to "
-            + "\(format.string(minutes.maximum, using: formatter))."
+        return "平均 \(format.string(minutes.average, using: formatter))，范围 "
+            + "\(format.string(minutes.minimum, using: formatter)) 至 "
+            + "\(format.string(minutes.maximum, using: formatter))。"
     }
 }
 

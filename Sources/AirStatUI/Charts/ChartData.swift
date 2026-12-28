@@ -313,44 +313,44 @@ public enum ChartCaption {
 
     /// "last 5 min" — the context without which a chart is decoration rather than data.
     public static func window(_ span: TimeInterval) -> String {
-        guard span > 0 else { return "no history" }
-        if span < 90 { return "last \(Int(span.rounded()))s" }
-        if span < 5_400 { return "last \(Int((span / 60).rounded())) min" }
+        guard span > 0 else { return "暂无历史记录" }
+        if span < 90 { return "过去 \(Int(span.rounded())) 秒" }
+        if span < 5_400 { return "过去 \(Int((span / 60).rounded())) 分钟" }
         let hours = span / 3_600
-        return "last \(hours < 9.95 ? String(format: "%.1f", hours) : String(Int(hours.rounded())))h"
+        return "过去 \(hours < 9.95 ? String(format: "%.1f", hours) : String(Int(hours.rounded()))) 小时"
     }
 
     /// The spoken form of a chart: everything the picture conveys, in one sentence.
     public static func accessibilitySummary(_ series: [ChartSeries],
                                             scale: ChartScale,
                                             formatter: MetricFormatter) -> String {
-        guard let first = series.first else { return "No data" }
+        guard let first = series.first else { return "暂无数据" }
         guard !first.stats.isEmpty else {
-            return "No history yet, \(ChartCaption.window(first.span))"
+            return "暂无历史记录，\(ChartCaption.window(first.span))"
         }
         var parts: [String] = []
         for s in series {
             let stats = s.stats
             let current = stats.last.map { s.string($0, using: formatter) } ?? MetricFormatter.unavailable
-            var sentence = "\(s.label): now \(current)"
+            var sentence = "\(s.label)：当前 \(current)"
             if stats.supportsTrend {
-                sentence += ", average \(s.string(stats.average, using: formatter))"
-                sentence += ", range \(s.string(stats.minimum, using: formatter))"
-                sentence += " to \(s.string(stats.maximum, using: formatter))"
+                sentence += "，平均 \(s.string(stats.average, using: formatter))"
+                sentence += "，范围 \(s.string(stats.minimum, using: formatter))"
+                sentence += " 至 \(s.string(stats.maximum, using: formatter))"
             }
             parts.append(sentence)
         }
-        var summary = parts.joined(separator: ". ")
-        summary += ". Over \(ChartCaption.window(first.span))"
+        var summary = parts.joined(separator: "。")
+        summary += "。\(ChartCaption.window(first.span))"
         if scale.isDerived {
-            summary += ", scaled to a peak of \(first.string(scale.peak, using: formatter))"
+            summary += "，缩放至峰值 \(first.string(scale.peak, using: formatter))"
         } else if scale.isExplicit, scale.lowerBound != 0 {
-            summary += ", plotted from \(first.string(scale.lowerBound, using: formatter))"
-                + " to \(first.string(scale.upperBound, using: formatter))"
+            summary += "，绘制区间 \(first.string(scale.lowerBound, using: formatter))"
+                + " 至 \(first.string(scale.upperBound, using: formatter))"
         }
         if !first.stats.supportsTrend {
-            summary += ". Too few samples to show a trend"
+            summary += "。样本过少，无法显示趋势"
         }
-        return summary + "."
+        return summary + "。"
     }
 }

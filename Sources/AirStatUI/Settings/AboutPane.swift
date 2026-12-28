@@ -37,31 +37,31 @@ struct AboutPane: View {
                 }
                 .padding(.vertical, Design.Space.xs)
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("AirStats, \(versionText)")
+                .accessibilityLabel("AirStats，\(versionText)")
             }
 
             Section {
                 MetricContent(systemState) { system in
                     Group {
-                        LabeledContent("Computer", value: system.computerName)
-                        LabeledContent("Model", value: system.modelName)
-                        LabeledContent("Chip", value: system.chipName)
-                        LabeledContent("Cores", value: coreText(system))
-                        LabeledContent("Memory", value: formatter.memory(system.totalMemoryBytes))
-                        LabeledContent("System", value: "\(system.osName) \(system.osVersion) (\(system.osBuild))")
-                        LabeledContent("Uptime", value: formatter.compactUptime(system.uptime))
+                        LabeledContent("电脑", value: system.computerName)
+                        LabeledContent("型号", value: system.modelName)
+                        LabeledContent("芯片", value: system.chipName)
+                        LabeledContent("核心", value: coreText(system))
+                        LabeledContent("内存", value: formatter.memory(system.totalMemoryBytes))
+                        LabeledContent("系统", value: "\(system.osName) \(system.osVersion) (\(system.osBuild))")
+                        LabeledContent("运行时间", value: formatter.compactUptime(system.uptime))
                     }
                 }
             } header: {
-                Text("This Mac")
+                Text("本机")
             }
 
             Section {
                 HStack(spacing: Design.Space.l) {
-                    Button("Export…") { export() }
-                        .accessibilityHint("Writes your settings to a JSON file")
-                    Button("Import…") { importSettings() }
-                        .accessibilityHint("Replaces your settings from a JSON file")
+                    Button("导出…") { export() }
+                        .accessibilityHint("将你的设置写入 JSON 文件")
+                    Button("导入…") { importSettings() }
+                        .accessibilityHint("用 JSON 文件替换你的设置")
                     Spacer()
                 }
                 if let transferResult {
@@ -71,15 +71,15 @@ struct AboutPane: View {
                         SettingsFootnote(transferResult)
                     }
                 }
-                LabeledContent("Location", value: settings.settingsFileURL.path)
+                LabeledContent("位置", value: settings.settingsFileURL.path)
                     .font(.callout)
                     .foregroundStyle(Design.Palette.secondaryText)
                     .textSelection(.enabled)
-                Button("Show in Finder") {
+                Button("在 Finder 中显示") {
                     NSWorkspace.shared.activateFileViewerSelecting([settings.settingsFileURL])
                 }
             } header: {
-                Text("Settings File")
+                Text("设置文件")
             }
 
             // One section's defaults are restored from the bar under that section's
@@ -87,18 +87,18 @@ struct AboutPane: View {
             // only reset that reaches settings you are not looking at, so it is the
             // only one that belongs here.
             Section {
-                Button("Restore All Settings…", role: .destructive) { isConfirmingFullReset = true }
-                    .confirmationDialog("Restore every setting to its defaults?",
+                Button("恢复全部设置…", role: .destructive) { isConfirmingFullReset = true }
+                    .confirmationDialog("将所有设置恢复为默认值？",
                                         isPresented: $isConfirmingFullReset) {
-                        Button("Restore All Settings", role: .destructive) {
+                        Button("恢复全部设置", role: .destructive) {
                             settings.resetToDefaults()
                         }
-                        Button("Cancel", role: .cancel) {}
+                        Button("取消", role: .cancel) {}
                     } message: {
-                        Text("Your menu bar readouts, desktop widget, colours, notification rules and shortcuts all go back to how AirStats shipped.")
+                        Text("你的菜单栏读数、桌面小组件、颜色、通知规则和快捷键都会恢复为 AirStats 的默认状态。")
                     }
             } header: {
-                Text("Reset")
+                Text("重置")
             } footer: {
                 if let diagnostic = settings.loadDiagnostic {
                     SettingsCaution(diagnostic)
@@ -113,18 +113,18 @@ struct AboutPane: View {
     private var versionText: String {
         guard let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else {
             // Running the bare SwiftPM binary rather than the assembled .app.
-            return "Development build"
+            return "开发版本"
         }
-        return "Version \(short)"
+        return "版本 \(short)"
     }
 
     private func coreText(_ system: SystemInfoSnapshot) -> String {
         var text = "\(system.logicalCores)"
         if system.performanceCores > 0 || system.efficiencyCores > 0 {
-            text += " (\(system.performanceCores) performance, \(system.efficiencyCores) efficiency)"
+            text += "（\(system.performanceCores) 个性能核心，\(system.efficiencyCores) 个能效核心）"
         }
         if let gpu = system.gpuCoreCount {
-            text += " · \(gpu) GPU"
+            text += " · \(gpu) 核 GPU"
         }
         return text
     }
@@ -140,10 +140,10 @@ struct AboutPane: View {
         do {
             try settings.exportJSON().write(to: url, options: .atomic)
             transferFailed = false
-            transferResult = "Exported to \(url.lastPathComponent)."
+            transferResult = "已导出到 \(url.lastPathComponent)。"
         } catch {
             transferFailed = true
-            transferResult = "Could not export: \(error.localizedDescription)"
+            transferResult = "无法导出：\(error.localizedDescription)"
         }
     }
 
@@ -155,10 +155,10 @@ struct AboutPane: View {
         do {
             try settings.importJSON(Data(contentsOf: url))
             transferFailed = false
-            transferResult = "Imported from \(url.lastPathComponent)."
+            transferResult = "已从 \(url.lastPathComponent) 导入。"
         } catch {
             transferFailed = true
-            transferResult = "\(url.lastPathComponent) is not a settings file AirStats can read. Your settings are unchanged."
+            transferResult = "\(url.lastPathComponent) 不是 AirStats 可读取的设置文件。你的设置保持不变。"
         }
     }
 }

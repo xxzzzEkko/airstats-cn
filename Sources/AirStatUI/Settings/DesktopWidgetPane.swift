@@ -19,7 +19,7 @@ struct DesktopWidgetPane: View {
             // beside it, and this row is the pane's subject rather than a section of
             // it — everything below configures the thing this switch puts on screen.
             Section {
-                Toggle("Show the desktop widget", isOn: settings.binding(\.desktopWidget.isEnabled))
+                Toggle("显示桌面小组件", isOn: settings.binding(\.desktopWidget.isEnabled))
             }
 
             // The preview and the list that fills it, side by side. Stacked, the
@@ -42,42 +42,42 @@ struct DesktopWidgetPane: View {
                     .disabled(!desktopWidget.isEnabled)
                 }
             } header: {
-                Text("Modules")
+                Text("模块")
             }
 
             Section {
-                SettingsSlider(title: "Width",
+                SettingsSlider(title: "宽度",
                                value: settings.quantized(\.desktopWidget.width, step: 4),
                                range: 160...480,
                                format: SettingsLabels.points)
-                Toggle("Use compact layout", isOn: settings.binding(\.desktopWidget.isCompact))
-                Toggle("Show a 24-hour history", isOn: settings.binding(\.desktopWidget.showsHistoryChart))
-                SettingsSlider(title: "Opacity",
+                Toggle("使用紧凑布局", isOn: settings.binding(\.desktopWidget.isCompact))
+                Toggle("显示 24 小时历史记录", isOn: settings.binding(\.desktopWidget.showsHistoryChart))
+                SettingsSlider(title: "不透明度",
                                value: settings.quantized(\.desktopWidget.opacity, step: 0.05),
                                range: 0.2...1,
                                format: SettingsLabels.percent)
-                Toggle("Fade when not in use", isOn: settings.binding(\.desktopWidget.dimsWhenInactive))
+                Toggle("闲置时淡化", isOn: settings.binding(\.desktopWidget.dimsWhenInactive))
                 if desktopWidget.dimsWhenInactive {
-                    SettingsSlider(title: "Faded opacity",
+                    SettingsSlider(title: "淡化后的不透明度",
                                    value: settings.quantized(\.desktopWidget.inactiveOpacity, step: 0.05),
                                    range: 0.15...1,
                                    format: SettingsLabels.percent)
                 }
             } header: {
-                Text("Size & Transparency")
+                Text("大小与透明度")
             }
             .disabled(!desktopWidget.isEnabled)
 
             Section {
-                Picker("Position", selection: settings.binding(\.desktopWidget.corner)) {
+                Picker("位置", selection: settings.binding(\.desktopWidget.corner)) {
                     ForEach(DesktopWidgetCorner.allCases, id: \.self) { corner in
                         Text(corner.label).tag(corner)
                     }
                 }
                 if desktopWidget.corner == .free {
-                    LabeledContent("Saved position", value: savedPositionText)
+                    LabeledContent("已保存的位置", value: savedPositionText)
                         .foregroundStyle(Design.Palette.secondaryText)
-                    Button("Forget Saved Position") {
+                    Button("清除已保存的位置") {
                         settings.update {
                             $0.desktopWidget.originX = nil
                             $0.desktopWidget.originY = nil
@@ -86,20 +86,20 @@ struct DesktopWidgetPane: View {
                     .disabled(desktopWidget.originX == nil && desktopWidget.originY == nil)
                 }
             } header: {
-                Text("Position")
+                Text("位置")
             }
             .disabled(!desktopWidget.isEnabled)
 
             Section {
-                Picker("Layer", selection: settings.binding(\.desktopWidget.depth)) {
+                Picker("层级", selection: settings.binding(\.desktopWidget.depth)) {
                     ForEach(DesktopWidgetDepth.allCases, id: \.self) { depth in
                         Text(depth.label).tag(depth)
                     }
                 }
-                Toggle("Click through the desktop widget", isOn: settings.binding(\.desktopWidget.isClickThrough))
-                Toggle("Show on all spaces", isOn: settings.binding(\.desktopWidget.showsOnAllSpaces))
+                Toggle("允许点击穿透桌面小组件", isOn: settings.binding(\.desktopWidget.isClickThrough))
+                Toggle("在所有空间中显示", isOn: settings.binding(\.desktopWidget.showsOnAllSpaces))
             } header: {
-                Text("Behaviour")
+                Text("行为")
             } footer: {
                 Text(desktopWidget.depth.detail)
                     .font(.callout)
@@ -132,9 +132,9 @@ struct DesktopWidgetPane: View {
                         }
                         RowIconButton(systemName: "trash",
                                       help: desktopWidget.modules.count <= 1
-                                          ? "The desktop widget needs at least one module."
-                                          : "Remove \(module.label) from the desktop widget",
-                                      label: "Remove \(module.label)") {
+                                          ? "桌面小组件至少需要一个模块。"
+                                          : "从桌面小组件中移除 \(module.label)",
+                                      label: "移除 \(module.label)") {
                             settings.update { $0.desktopWidget.modules.removeAll { $0 == module } }
                         }
                         .disabled(desktopWidget.modules.count <= 1)
@@ -154,7 +154,7 @@ struct DesktopWidgetPane: View {
                 }
             }
         }
-        .accessibilityLabel("Desktop Widget modules")
+        .accessibilityLabel("桌面小组件模块")
     }
 
     private var moduleControls: some View {
@@ -166,13 +166,13 @@ struct DesktopWidgetPane: View {
                     }
                 }
             } label: {
-                Label("Add Module", systemImage: "plus")
+                Label("添加模块", systemImage: "plus")
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
             .disabled(availableModules.isEmpty)
-            .help(availableModules.isEmpty ? "Every module is already in the desktop widget." : "")
-            .accessibilityLabel("Add a module to the desktop widget")
+            .help(availableModules.isEmpty ? "所有模块都已在桌面小组件中。" : "")
+            .accessibilityLabel("向桌面小组件添加模块")
 
             Spacer()
         }
@@ -203,7 +203,7 @@ struct DesktopWidgetPane: View {
     }
 
     private var savedPositionText: String {
-        guard let x = desktopWidget.originX, let y = desktopWidget.originY else { return "Not set" }
+        guard let x = desktopWidget.originX, let y = desktopWidget.originY else { return "未设置" }
         return "\(Int(x)), \(Int(y))"
     }
 }

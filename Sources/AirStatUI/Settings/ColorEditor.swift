@@ -205,9 +205,9 @@ struct ColorEditor: View {
         }
         .frame(height: Self.squareHeight)
         .accessibilityElement()
-        .accessibilityLabel("Saturation and brightness")
-        .accessibilityValue("\(percent(hsb.saturation)) saturation, "
-                            + "\(percent(hsb.brightness)) brightness")
+        .accessibilityLabel("饱和度和亮度")
+        .accessibilityValue("\(percent(hsb.saturation)) 饱和度，"
+                            + "\(percent(hsb.brightness)) 亮度")
         .accessibilityAdjustableAction { direction in
             hsb.brightness += direction == .increment ? 0.05 : -0.05
         }
@@ -274,8 +274,8 @@ struct ColorEditor: View {
         // never clipped at either end of the hue.
         .frame(height: Self.hueKnob)
         .accessibilityElement()
-        .accessibilityLabel("Hue")
-        .accessibilityValue("\(Int((hsb.hue * 360).rounded())) degrees")
+        .accessibilityLabel("色相")
+        .accessibilityValue("\(Int((hsb.hue * 360).rounded())) 度")
         .accessibilityAdjustableAction { direction in
             hsb.hue = ((hsb.hue + (direction == .increment ? 1 : -1) / 36) + 1)
                 .truncatingRemainder(dividingBy: 1)
@@ -291,7 +291,7 @@ struct ColorEditor: View {
     /// design file, the thing they matched their wallpaper to. Applied on commit
     /// rather than per keystroke, since "#F" is a valid prefix and a terrible colour.
     private var hexField: some View {
-        TextField("Hex", text: $hexText)
+        TextField("十六进制", text: $hexText)
             .textFieldStyle(.roundedBorder)
             .font(.callout.monospaced())
             .frame(width: 92)
@@ -303,7 +303,7 @@ struct ColorEditor: View {
                 // actually set rather than sitting there looking applied.
                 if !focused { commitHex() }
             }
-            .accessibilityLabel("Hex colour")
+            .accessibilityLabel("十六进制颜色")
     }
 
     private func commitHex() {
@@ -332,11 +332,11 @@ struct ColorEditor: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(Design.Palette.secondaryText)
-        .help("Pick a colour from anywhere on screen")
-        .accessibilityLabel("Pick a colour from the screen")
+        .help("从屏幕任意位置取色")
+        .accessibilityLabel("从屏幕上取色")
     }
 
     private func percent(_ value: Double) -> String {
-        "\(Int((value * 100).rounded())) percent"
+        "\(Int((value * 100).rounded()))%"
     }
 }

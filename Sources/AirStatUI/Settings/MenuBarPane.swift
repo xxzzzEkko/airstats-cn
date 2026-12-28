@@ -18,33 +18,33 @@ struct MenuBarPane: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Show in the menu bar", isOn: settings.binding(\.menuBar.isVisible))
+                Toggle("在菜单栏中显示", isOn: settings.binding(\.menuBar.isVisible))
             }
 
             Section {
                 MenuBarPreviewStrip(model: previewModel, isEmpty: previewModel.items.isEmpty)
                     .listRowInsets(EdgeInsets())
             } header: {
-                Text("Preview")
+                Text("预览")
             }
 
             Section {
                 readoutList
                 readoutListControls
             } header: {
-                Text("Readouts")
+                Text("读数")
             }
             .disabled(!isVisible)
 
             Section {
-                Toggle("Combine into one menu bar item",
+                Toggle("合并为单个菜单栏图标",
                        isOn: settings.binding(\.menuBar.usesCombinedItem))
             } header: {
-                Text("Layout")
+                Text("布局")
             } footer: {
-                Text("One item keeps the readouts together and in order. Separate items "
-                     + "can be rearranged among your other menu bar icons, and macOS "
-                     + "hides them one at a time when the bar runs out of room.")
+                Text("合并后，各读数按顺序集中显示；"
+                     + "独立的图标可在其他菜单栏图标之间重新排列，"
+                     + "菜单栏空间不足时 macOS 会逐个隐藏它们。")
                 .font(.callout)
                 .foregroundStyle(Design.Palette.secondaryText)
             }
@@ -75,7 +75,7 @@ struct MenuBarPane: View {
                 }
             }
         }
-        .accessibilityLabel("Menu bar readouts")
+        .accessibilityLabel("菜单栏读数")
     }
 
     /// Everything a readout has, on the readout's own row.
@@ -93,14 +93,14 @@ struct MenuBarPane: View {
                 .labelsHidden()
                 .disabled(isLastEnabled(item))
                 .help(isLastEnabled(item)
-                      ? "At least one readout must stay visible so the menu bar item remains clickable."
-                      : "Show \(item.metric.label) in the menu bar")
-                .accessibilityLabel("Show \(item.metric.label)")
+                      ? "至少保留一个可见读数，菜单栏图标才能点击。"
+                      : "在菜单栏中显示 \(item.metric.label)")
+                .accessibilityLabel("显示 \(item.metric.label)")
 
             RowMenu(title: item.metric.label,
                     width: Self.metricColumn,
-                    label: "\(item.metric.label) metric") {
-                Picker("Metric", selection: metricBinding(for: item)) {
+                    label: "\(item.metric.label)指标") {
+                Picker("指标", selection: metricBinding(for: item)) {
                     ForEach(MenuBarMetric.allCases, id: \.self) { metric in
                         Text(metric.label).tag(metric)
                     }
@@ -132,16 +132,16 @@ struct MenuBarPane: View {
             // list of the same metrics doing the same job.
             RowIconButton(systemName: "trash",
                           help: items.count <= 1
-                              ? "The last readout cannot be removed."
-                              : "Remove \(item.metric.label) from the menu bar",
-                          label: "Remove \(item.metric.label)") {
+                              ? "最后一个读数无法移除。"
+                              : "从菜单栏中移除 \(item.metric.label)",
+                          label: "移除 \(item.metric.label)") {
                 remove(item)
             }
             .disabled(items.count <= 1)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(item.metric.label)
-        .accessibilityValue("\(item.isEnabled ? "Shown" : "Hidden"), \(item.style.label) style")
+        .accessibilityValue("\(item.isEnabled ? "已显示" : "已隐藏")，\(item.style.label)样式")
     }
 
     /// The style popup, carrying the caption toggle with it.
@@ -151,8 +151,8 @@ struct MenuBarPane: View {
     /// competing with the one that means "shown".
     private func styleMenu(_ item: MenuBarItemConfig) -> some View {
         RowMenu(title: item.style.label,
-                label: "\(item.metric.label) display style") {
-            Picker("Display as", selection: styleBinding(for: item)) {
+                label: "\(item.metric.label)显示样式") {
+            Picker("显示为", selection: styleBinding(for: item)) {
                 ForEach(item.metric.supportedStyles, id: \.self) { style in
                     Text(style.label).tag(style)
                 }
@@ -182,15 +182,15 @@ struct MenuBarPane: View {
                         // a readout this machine cannot serve may work on the next.
                         Text(availability.note(for: metric) == nil
                              ? metric.label
-                             : "\(metric.label) (unavailable here)")
+                             : "\(metric.label)（此 Mac 上不可用）")
                     }
                 }
             } label: {
-                Label("Add Readout", systemImage: "plus")
+                Label("添加读数", systemImage: "plus")
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
-            .accessibilityLabel("Add a readout")
+            .accessibilityLabel("添加读数")
 
             Spacer()
         }
@@ -202,10 +202,10 @@ struct MenuBarPane: View {
     private func captionToggleTitle(for item: MenuBarItemConfig) -> String {
         if item.style == .bar {
             let label = MenuBarRenderModel.sideCaptionText(for: item.metric) ?? item.metric.label
-            return "Show \"\(label)\" beside the bar"
+            return "在条形旁显示“\(label)”"
         }
         let label = MenuBarRenderModel.captionText(for: item.metric) ?? item.metric.label
-        return "Show \"\(label)\" above the value"
+        return "在数值上方显示“\(label)”"
     }
 
     // MARK: Model access

@@ -541,7 +541,7 @@ final class PanelWindow: NSPanel {
         // the system's own menu bar extras do.
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         isMovableByWindowBackground = false
-        title = "AirStats Panel"
+        title = "AirStats 面板"
 
         self.contentView = glassWindowBackdrop(around: contentView,
                                                cornerRadius: Design.Radius.panel)

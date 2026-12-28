@@ -48,7 +48,7 @@ public struct CoreGrid: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Per-core CPU utilisation")
+        .accessibilityLabel("单核 CPU 利用率")
         .accessibilityValue(accessibilityValue)
     }
 
@@ -151,7 +151,7 @@ public struct CoreGrid: View {
     /// A screen reader gets the shape as numbers: per-cluster averages plus the
     /// busiest single core, which is what the picture is actually saying.
     private var accessibilityValue: String {
-        guard !cores.isEmpty else { return "No per-core data" }
+        guard !cores.isEmpty else { return "暂无单核数据" }
         var parts: [String] = []
         for group in clusters {
             let slice = cores[group.range]
@@ -160,7 +160,7 @@ public struct CoreGrid: View {
                          + " averaging \(formatter.percent(average))")
         }
         let busiest = cores.reduce(0.0) { max($0, $1.busy) }
-        parts.append("busiest core \(formatter.percent(busiest))")
+        parts.append("最繁忙核心 \(formatter.percent(busiest))")
         return parts.joined(separator: ", ") + "."
     }
 }

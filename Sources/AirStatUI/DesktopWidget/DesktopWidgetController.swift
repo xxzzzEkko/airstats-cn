@@ -660,11 +660,11 @@ extension DesktopWidgetController {
         }
         menu.addItem(.separator())
 
-        let compact = menu.addItem(withTitle: "Compact", action: #selector(toggleCompact), keyEquivalent: "")
+        let compact = menu.addItem(withTitle: "紧凑布局", action: #selector(toggleCompact), keyEquivalent: "")
         compact.target = self
         compact.state = desktopWidget.isCompact ? .on : .off
 
-        let dim = menu.addItem(withTitle: "Dim When Inactive",
+        let dim = menu.addItem(withTitle: "闲置时淡化",
                                action: #selector(toggleDimming), keyEquivalent: "")
         dim.target = self
         dim.state = desktopWidget.dimsWhenInactive ? .on : .off
@@ -678,21 +678,21 @@ extension DesktopWidgetController {
             item.state = desktopWidget.depth == depth ? .on : .off
             item.toolTip = depth.detail
         }
-        menu.setSubmenu(layer, for: menu.addItem(withTitle: "Layer", action: nil, keyEquivalent: ""))
+        menu.setSubmenu(layer, for: menu.addItem(withTitle: "层级", action: nil, keyEquivalent: ""))
 
-        let clickThrough = menu.addItem(withTitle: "Click-Through",
+        let clickThrough = menu.addItem(withTitle: "点击穿透",
                                         action: #selector(toggleClickThrough), keyEquivalent: "")
         clickThrough.target = self
         clickThrough.state = desktopWidget.isClickThrough ? .on : .off
         // The one place the user is told how to undo it, at the moment they turn it on.
-        clickThrough.toolTip = "Clicks pass through to the window below. Hold ⌥⌘ to grab the desktop widget again, or turn this off in Settings."
+        clickThrough.toolTip = "点击会穿透到下方的窗口。按住 ⌥⌘ 可重新操作桌面小组件，或在“设置”中关闭此选项。"
 
         menu.addItem(.separator())
         if onRequestSettings != nil {
-            menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: "")
+            menu.addItem(withTitle: "设置…", action: #selector(openSettings), keyEquivalent: "")
                 .target = self
         }
-        menu.addItem(withTitle: "Hide Desktop Widget", action: #selector(hideDesktopWidget), keyEquivalent: "")
+        menu.addItem(withTitle: "隐藏桌面小组件", action: #selector(hideDesktopWidget), keyEquivalent: "")
             .target = self
         return menu
     }

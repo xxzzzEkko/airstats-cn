@@ -121,7 +121,7 @@ public final class StatusItemController {
         case .combined:
             if let entry = makeItem(readout: nil,
                                     autosaveName: StatusItemController.combinedAutosaveName,
-                                    label: "AirStats system statistics") {
+                                    label: "AirStats 系统统计") {
                 hosted = [entry]
             }
 

@@ -193,12 +193,12 @@ public struct StackedCompositionBar: View {
     }
 
     private var accessibilityValue: String {
-        guard total > 0 else { return "No data" }
+        guard total > 0 else { return "暂无数据" }
         let parts = segments.map { segment in
             let share = formatter.percent(segment.value / total)
             return "\(segment.label) \(format.string(segment.value, using: formatter)), \(share)"
         }
-        return "Total \(format.string(total, using: formatter)). " + parts.joined(separator: ". ")
+        return "总计 \(format.string(total, using: formatter))。" + parts.joined(separator: "。")
     }
 }
 
@@ -211,13 +211,13 @@ extension CompositionSegment {
         return [
             CompositionSegment(id: "app", label: "App", value: Double(memory.appBytes),
                                tint: shades[0]),
-            CompositionSegment(id: "wired", label: "Wired", value: Double(memory.wiredBytes),
+            CompositionSegment(id: "wired", label: "联动", value: Double(memory.wiredBytes),
                                tint: shades[1]),
-            CompositionSegment(id: "compressed", label: "Compressed", shortLabel: "Comp",
+            CompositionSegment(id: "compressed", label: "已压缩", shortLabel: "已压缩",
                                value: Double(memory.compressedBytes), tint: shades[2]),
-            CompositionSegment(id: "cached", label: "Cached", value: Double(memory.cachedBytes),
+            CompositionSegment(id: "cached", label: "已缓存", value: Double(memory.cachedBytes),
                                tint: shades[3]),
-            CompositionSegment(id: "free", label: "Free", value: Double(memory.freeBytes),
+            CompositionSegment(id: "free", label: "可用", value: Double(memory.freeBytes),
                                tint: Design.Palette.track, isRemainder: true),
         ]
     }

@@ -214,10 +214,10 @@ struct PanelUpdateRow: View {
     /// A staged update wants a relaunch and nothing else, so the row says so instead
     /// of promising an install it has already done.
     private var headline: String {
-        update.isReadyToInstall ? "AirStats \(update.version) is ready" : "AirStats \(update.version) is available"
+        update.isReadyToInstall ? "AirStats \(update.version) 已可安装" : "AirStats \(update.version) 现已推出"
     }
 
-    private var action: String { update.isReadyToInstall ? "Restart" : "Install" }
+    private var action: String { update.isReadyToInstall ? "重启" : "安装" }
 
     @State private var isHovering = false
 
@@ -247,8 +247,8 @@ struct PanelUpdateRow: View {
             }
         }
         .accessibilityLabel(headline)
-        .accessibilityHint(update.isReadyToInstall ? "Relaunches AirStats into the new version"
-                                                   : "Opens the updater to install it")
+        .accessibilityHint(update.isReadyToInstall ? "重新启动 AirStats 以升级到新版本"
+                                                   : "打开更新器以安装")
     }
 }
 
@@ -288,7 +288,7 @@ struct PanelInsightRow: View {
             }
         }
         .accessibilityLabel(insight.text)
-        .accessibilityHint("Opens the \(insight.kind.module.label) module")
+        .accessibilityHint("打开“\(insight.kind.module.label)”模块")
     }
 }
 
@@ -321,10 +321,10 @@ struct PanelFooterView: View {
 
     var body: some View {
         HStack(spacing: Design.Space.xs) {
-            PanelFooterButton(title: "Settings…", symbol: "gearshape", action: actions.openSettings)
+            PanelFooterButton(title: "设置…", symbol: "gearshape", action: actions.openSettings)
                 .keyboardShortcut(",", modifiers: .command)
             Spacer(minLength: Design.Space.m)
-            PanelFooterButton(title: "Quit", symbol: "power", action: actions.quit)
+            PanelFooterButton(title: "退出", symbol: "power", action: actions.quit)
                 .keyboardShortcut("q", modifiers: .command)
         }
         .padding(.horizontal, Design.Space.s)

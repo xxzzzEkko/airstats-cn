@@ -16,7 +16,7 @@ struct AppearancePane: View {
     var body: some View {
         Form {
             Section {
-                Picker("Theme", selection: settings.binding(\.general.appearance,
+                Picker("主题", selection: settings.binding(\.general.appearance,
                                                             onChange: applyAppearance)) {
                     ForEach(AppearanceMode.allCases, id: \.self) { mode in
                         Text(mode.label).tag(mode)
@@ -32,7 +32,7 @@ struct AppearancePane: View {
                 // how the whole app looks. Filed among the nine per-metric rows it
                 // read as a tenth metric called "All Metrics", and its reach over the
                 // rows beneath it was something you had to discover by using it.
-                ColorRow(label: "All Metrics",
+                ColorRow(label: "所有指标",
                          symbol: "circle.hexagongrid.fill",
                          current: theme.uniformColor.map(Color.init(themeColor:))
                              ?? Design.Palette.primaryText,
@@ -44,13 +44,13 @@ struct AppearancePane: View {
                          // different colours and not only nine matching ones.
                          isOverridden: !theme.metrics.isEmpty,
                          status: allMetricsStatus,
-                         defaultTitle: "Use Defaults",
+                         defaultTitle: "使用默认值",
                          set: { color in
                              settings.update { $0.theme.setAllColors(color) }
                          })
             } footer: {
-                SettingsFootnote("All Metrics sets every colour below at once. "
-                                 + "Each metric can still be changed on its own.")
+                SettingsFootnote("“所有指标”会一次性设置下方全部颜色。"
+                                 + "各指标仍可单独修改。")
             }
 
             // A board rather than nine rows. One colour per metric is a palette, and a
@@ -69,24 +69,24 @@ struct AppearancePane: View {
                     ForEach(CollectorID.allCases, id: \.self) { id in colorChip(id) }
                 }
             } header: {
-                Text("Metric Colours")
+                Text("指标颜色")
             }
 
             Section {
-                Picker("Chart style", selection: settings.binding(\.charts.style)) {
+                Picker("图表样式", selection: settings.binding(\.charts.style)) {
                     ForEach(ChartStyle.allCases, id: \.self) { style in
                         Text(style.label).tag(style)
                     }
                 }
-                Picker("Keep history for", selection: settings.binding(\.charts.historyDuration)) {
+                Picker("保留历史记录时长", selection: settings.binding(\.charts.historyDuration)) {
                     ForEach(ChartSettings.allowedDurations, id: \.self) { duration in
                         Text(SettingsLabels.duration(duration)).tag(duration)
                     }
                 }
-                Toggle("Show a 24-hour history in the panel",
+                Toggle("在面板中显示 24 小时历史记录",
                        isOn: settings.binding(\.panel.showsHistoryChart))
             } header: {
-                Text("Charts")
+                Text("图表")
             }
 
         }
@@ -108,9 +108,9 @@ struct AppearancePane: View {
             Spacer(minLength: Design.Space.s)
             SwatchButton(current: Design.Palette.metric(id),
                          isOverridden: theme.color(for: id) != nil,
-                         defaultTitle: "Use Default",
-                         label: "\(id.label) colour",
-                         value: theme.color(for: id) != nil ? "Custom" : "Default",
+                         defaultTitle: "使用默认值",
+                         label: "\(id.label)颜色",
+                         value: theme.color(for: id) != nil ? "自定义" : "默认",
                          set: { color in
                              settings.update { $0.theme.setColor(color, for: id) }
                          })
@@ -121,7 +121,7 @@ struct AppearancePane: View {
     /// not the only answer here: nine rows can disagree, and calling that "Custom"
     /// would claim the swatch beside it is the colour they are all on.
     private var allMetricsStatus: String? {
-        theme.uniformColor == nil && !theme.metrics.isEmpty ? "Mixed" : nil
+        theme.uniformColor == nil && !theme.metrics.isEmpty ? "混合" : nil
     }
 
     /// The theme is process state rather than a stored value, so the store alone would
@@ -155,7 +155,7 @@ private struct ColorRow: View {
     /// colour and can therefore be neither.
     var status: String?
     /// "Use Default" for one metric, "Use Defaults" for the row that sets them all.
-    var defaultTitle: String = "Use Default"
+    var defaultTitle: String = "使用默认值"
     let set: (ThemeColor?) -> Void
 
     var body: some View {
@@ -164,8 +164,8 @@ private struct ColorRow: View {
                          showsSpectrum: showsSpectrum,
                          isOverridden: isOverridden,
                          defaultTitle: defaultTitle,
-                         label: "\(label) colour",
-                         value: statusText ?? "Default",
+                         label: "\(label)颜色",
+                         value: statusText ?? "默认",
                          set: set)
         } label: {
             HStack(spacing: Design.Space.s) {
@@ -184,7 +184,7 @@ private struct ColorRow: View {
         }
     }
 
-    private var statusText: String? { status ?? (isOverridden ? "Custom" : nil) }
+    private var statusText: String? { status ?? (isOverridden ? "自定义" : nil) }
 }
 
 /// The colour control itself: a swatch of what is drawn now, and a palette on click.
@@ -292,18 +292,18 @@ private struct ColorPalette: View {
     /// rather than as a list. Also the fill for a swatch standing in for nine
     /// disagreeing colours.
     static let presets: [(name: String, color: Color)] = [
-        ("Red", Color(nsColor: .systemRed)),
-        ("Orange", Color(nsColor: .systemOrange)),
-        ("Yellow", Color(nsColor: .systemYellow)),
-        ("Green", Color(nsColor: .systemGreen)),
-        ("Mint", Color(nsColor: .systemMint)),
-        ("Teal", Color(nsColor: .systemTeal)),
-        ("Cyan", Color(nsColor: .systemCyan)),
-        ("Blue", Color(nsColor: .systemBlue)),
-        ("Indigo", Color(nsColor: .systemIndigo)),
-        ("Purple", Color(nsColor: .systemPurple)),
-        ("Pink", Color(nsColor: .systemPink)),
-        ("Grey", Color(nsColor: .systemGray)),
+        ("红色", Color(nsColor: .systemRed)),
+        ("橙色", Color(nsColor: .systemOrange)),
+        ("黄色", Color(nsColor: .systemYellow)),
+        ("绿色", Color(nsColor: .systemGreen)),
+        ("薄荷色", Color(nsColor: .systemMint)),
+        ("蓝绿色", Color(nsColor: .systemTeal)),
+        ("青色", Color(nsColor: .systemCyan)),
+        ("蓝色", Color(nsColor: .systemBlue)),
+        ("靛蓝色", Color(nsColor: .systemIndigo)),
+        ("紫色", Color(nsColor: .systemPurple)),
+        ("粉色", Color(nsColor: .systemPink)),
+        ("灰色", Color(nsColor: .systemGray)),
     ]
 
     static var spectrum: [Color] { presets.map(\.color) + [presets[0].color] }

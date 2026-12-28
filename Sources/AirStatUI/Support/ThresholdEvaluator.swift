@@ -136,32 +136,32 @@ extension ThresholdAlert {
 
     var title: String {
         switch metric {
-        case .cpuUsage: return "CPU usage is high"
-        case .memoryPressure: return "Memory pressure is high"
-        case .diskFree: return "Startup disk is running out of space"
-        case .batteryLow: return "Battery is low"
-        case .batteryFull: return "Battery is charged"
-        case .cpuTemperature: return "CPU is running hot"
-        case .thermalPressure: return "This Mac is under thermal pressure"
+        case .cpuUsage: return "CPU 使用率过高"
+        case .memoryPressure: return "内存压力过高"
+        case .diskFree: return "启动磁盘空间即将耗尽"
+        case .batteryLow: return "电量偏低"
+        case .batteryFull: return "电池已充满"
+        case .cpuTemperature: return "CPU 温度过高"
+        case .thermalPressure: return "此 Mac 散热压力较大"
         }
     }
 
     var body: String {
         switch metric {
         case .cpuUsage:
-            return "CPU is at \(percent(value)), above your \(percent(threshold)) threshold."
+            return "CPU 当前 \(percent(value))，高于你设置的阈值 \(percent(threshold))。"
         case .memoryPressure:
-            return "Memory pressure is at \(percent(value)), above your \(percent(threshold)) threshold."
+            return "内存压力当前 \(percent(value))，高于你设置的阈值 \(percent(threshold))。"
         case .diskFree:
-            return "\(gigabytes(value)) free on the startup disk, below your \(gigabytes(threshold)) threshold."
+            return "启动磁盘剩余 \(gigabytes(value))，低于你设置的阈值 \(gigabytes(threshold))。"
         case .batteryLow:
-            return "Battery is at \(percent(value)), below your \(percent(threshold)) threshold."
+            return "电量当前 \(percent(value))，低于你设置的阈值 \(percent(threshold))。"
         case .batteryFull:
-            return "Battery is at \(percent(value)). You can unplug."
+            return "电量当前 \(percent(value))。可以拔掉电源了。"
         case .cpuTemperature:
-            return "CPU is at \(degrees(value)), above your \(degrees(threshold)) threshold."
+            return "CPU 当前 \(degrees(value))，高于你设置的阈值 \(degrees(threshold))。"
         case .thermalPressure:
-            return "Thermal pressure is \(level(value)), at or past your \(level(threshold)) threshold."
+            return "散热压力当前为“\(level(value))”，已达到或超过你设置的“\(level(threshold))”级别。"
         }
     }
 
