@@ -5,50 +5,32 @@
   <img src="docs/logo-light.png" alt="" width="104">
 </picture>
 
-<h3>AirStats</h3>
+<h3>AirStats · 简体中文版</h3>
 
-An ultra lightweight macOS system monitor.
+一款极为轻量的 macOS 系统监控工具。
+
+简体中文 | [English](README.en.md)
 
 <hr width="140">
 
 </div>
 
-AirStats is a system monitor for the Mac menu bar. It reads CPU, memory, GPU, network,
-disk, battery, temperature, process and host statistics from the kernel and shows them in
-three places: the menu bar itself, a panel that drops down when you click the status item,
-and a desktop widget you can leave on screen.
+AirStats 是一个 Mac 菜单栏系统监控工具。它直接从内核读取 CPU、内存、GPU、网络、磁盘、电池、温度、进程和主机信息，并在三个地方展示：菜单栏本身、点击菜单栏图标弹出的下拉面板，以及可以常驻屏幕的桌面小组件。
 
-It is built to be genuinely light. A menu bar monitor runs all day, every day, so AirStats
-holds a few megabytes and a fraction of a percent of one core rather than the tens of
-megabytes its peers take. It has no Dock icon, and reads the system through Mach, IOKit,
-sysctl and CoreWLAN.
+它把「轻」做到了实处。菜单栏监控工具需要全天候运行，所以 AirStats 只占用几 MB 内存和不到百分之一的单核 CPU，而同类工具往往要吃掉几十 MB。它没有 Dock 图标，通过 Mach、IOKit、sysctl 和 CoreWLAN 读取系统状态。
 
-## Requirements
+## 关于本仓库
 
-- macOS 14 or later
-- Intel or Apple silicon
+这是 [byrencheema/airstats](https://github.com/byrencheema/airstats) 的中文 fork。在原版基础上，将全部界面文案翻译为简体中文，覆盖菜单栏、下拉面板、桌面小组件、设置窗口、通知和更新提示；代码逻辑、注释与全部功能保持原样。感谢原作者 [Byren Cheema](https://github.com/byrencheema) 的开源贡献。
 
-## Install
+## 系统要求
 
-Download it from [airstats.app](https://airstats.app), open the dmg and drag the app to
-Applications. The release includes both Intel (`x86_64`) and Apple silicon (`arm64`)
-builds in one app. It is signed and notarized, so it opens with no warning.
+- macOS 14 或更高版本
+- Intel 或 Apple 芯片
 
-Or with Homebrew:
+## 安装
 
-```sh
-brew install --cask airstats
-```
-
-AirStats updates itself with [Sparkle](https://sparkle-project.org). It asks airstats.app
-once a week whether a newer version exists, and installs one only when you say so. Both of
-those can be turned off in General settings.
-
-## Build from source
-
-The universal build has been verified with Xcode 27 on Apple silicon. Older Xcode and
-macOS build environments may work, but have not been verified. The macOS 26 SDK enables
-Liquid Glass; builds with an earlier SDK use AirStats' existing material and sheen fallback.
+### 中文版（本 fork）：从源码构建
 
 ```sh
 Scripts/build.sh release
@@ -56,42 +38,45 @@ cp -R .build/release/AirStats.app /Applications/
 open /Applications/AirStats.app
 ```
 
-`Scripts/build.sh` builds both architectures, wraps them in one universal `.app` bundle,
-copies `Sparkle.framework` into `Contents/Frameworks`, and signs it ad hoc. macOS grants a
-status item only to a signed bundle with `LSUIElement` set. Run the script with no
-argument for a debug build.
+`Scripts/build.sh` 会构建 Intel 和 Apple 芯片两种架构，合并为一个通用 `.app` 包，把 `Sparkle.framework` 拷贝进 `Contents/Frameworks`，并以 ad-hoc 方式签名。macOS 只把状态栏图标授予带签名且设置了 `LSUIElement` 的应用包。不带参数运行脚本则构建 debug 版本。
 
-An ad-hoc signature is enough to run a build you made yourself, and not enough to travel:
-macOS refuses an ad-hoc bundle that arrived over the internet. `Scripts/release.sh` is what
-produces the download above, signing with a Developer ID certificate and stapling Apple's
-notarization ticket to the `.dmg`.
+ad-hoc 签名足以运行自己构建的版本，但不足以分发：macOS 会拒绝从网络下载来的 ad-hoc 应用包。`Scripts/release.sh` 用于正式发布——用 Developer ID 证书签名，并把 Apple 公证票据附到 `.dmg` 上。
 
-## Source layout
+上游在 Apple 芯片 + Xcode 27 环境验证过通用构建；更早的 Xcode 和 macOS 构建环境可能可用但未验证。macOS 26 SDK 会启用 Liquid Glass；使用更早 SDK 构建时，AirStats 会回退到自带的材质和光泽效果。
 
-| Path | What lives there |
+### 英文原版
+
+也可以从 [airstats.app](https://airstats.app) 下载英文原版（一个应用内含 Intel（`x86_64`）和 Apple 芯片（`arm64`）双架构，已签名公证，打开无警告），或用 Homebrew：
+
+```sh
+brew install --cask airstats
+```
+
+> **更新提示注意**：本 fork 的应用内更新源仍指向原作者的 airstats.app。如果收到更新提示并选择安装，应用会被替换回英文原版。如不需要，可在「设置 → 通用」关闭「自动检查更新」。
+
+## 源码结构
+
+| 路径 | 内容 |
 | --- | --- |
-| `Sources/AirStatKit` | Collectors, the sampling engine, settings, formatting. No UI. |
-| `Sources/AirStatUI` | Menu bar drawing, panel, desktop widget, settings window, charts, design system. |
-| `Sources/AirStats` | The executable, app delegate, and the probe and render commands. |
-| `Tests/AirStatKitTests` | Contract tests for the collectors, plus settings and formatting. |
-| `Scripts/build.sh` | Builds the binary and assembles the `.app`. |
-| `Scripts/release.sh` | Signs, notarizes and packages the `.dmg` that ships. |
-| `Scripts/appcast.py` | Writes a release into the appcast Sparkle reads. |
-| `Scripts/benchmark.py` | Samples the menu bar monitors on your Mac over one shared window. |
+| `Sources/AirStatKit` | 采集器、采样引擎、设置、格式化。不含 UI。 |
+| `Sources/AirStatUI` | 菜单栏绘制、面板、桌面小组件、设置窗口、图表、设计系统。 |
+| `Sources/AirStats` | 可执行入口、应用代理，以及 probe 和 render 命令。 |
+| `Tests/AirStatKitTests` | 采集器契约测试，以及设置和格式化测试。 |
+| `Scripts/build.sh` | 构建二进制并组装 `.app`。 |
+| `Scripts/release.sh` | 签名、公证并打包发布的 `.dmg`。 |
+| `Scripts/appcast.py` | 把一次发布写入 Sparkle 读取的 appcast。 |
+| `Scripts/benchmark.py` | 在你的 Mac 上用一个共享时间窗采样各菜单栏监控工具。 |
 
-`AirStatKit` never imports SwiftUI or AppKit, which is what lets the tests and the probe
-run in a windowless process.
+`AirStatKit` 不导入 SwiftUI 或 AppKit，这让测试和 probe 可以在无窗口进程中运行。
 
-## Contributing
+## 参与贡献
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the checks to run before a pull request and the
-house rules.
+[CONTRIBUTING.md](CONTRIBUTING.md) 列出了提交 pull request 前需要跑的检查和项目规范（面向上游仓库）。
 
-## Contact
+## 联系方式
 
-Bugs and feature requests go on the [issue tracker](https://github.com/byrencheema/airstats/issues).
-For anything private, email [hello@airstats.app](mailto:hello@airstats.app).
+Bug 和功能请求请提到[上游 issue tracker](https://github.com/byrencheema/airstats/issues)。私密事宜请邮件联系 [hello@airstats.app](mailto:hello@airstats.app)。
 
-## License
+## 许可
 
-MIT. See [LICENSE](LICENSE).
+MIT，见 [LICENSE](LICENSE)。本 fork 遵循与原版相同的许可。
