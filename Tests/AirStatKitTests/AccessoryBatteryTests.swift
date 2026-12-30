@@ -18,6 +18,22 @@ struct AccessoryBatteryTests {
         return dict
     }
 
+    @Test("the power query selects accessories, including a mouse without charging flags")
+    func keyboardAndMouse() {
+        let list = PowerCollector.readAccessories { type in
+            // IOPowerSourcesPrivate.h: 3 is internal + UPS, 4 is accessories.
+            guard type == 4 else { return [source("InternalBattery-0", 80)] }
+            return [
+                source("Magic Keyboard", 35, id: "k", category: "Keyboard", charging: false),
+                source("M720", 100, id: "m", category: "Mouse"),
+            ]
+        }
+        #expect(list == [
+            AccessoryBattery(id: "k", name: "Magic Keyboard", category: "Keyboard", percent: 35),
+            AccessoryBattery(id: "m", name: "M720", category: "Mouse", percent: 100),
+        ])
+    }
+
     @Test("earbuds fold into one accessory named by the combined part, with the parts kept")
     func earbuds() {
         let sources = [

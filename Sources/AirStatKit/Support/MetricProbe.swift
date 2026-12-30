@@ -234,9 +234,13 @@ public enum MetricProbe {
     }
 
     private static func describePower(_ s: PowerSnapshot) -> [String] {
+        // Probe output is often shared in bug reports. Omit personal device names and IDs.
+        let accessories = s.accessories.map {
+            "accessory    \($0.category ?? "Device")  \(fmt.percentValue($0.percent))"
+        }
         guard s.hasBattery else {
             return ["no battery", "adapter      \(s.adapterName ?? "—") \(s.adapterWatts.map { "\($0)W" } ?? "")",
-                    "system power \(fmt.watts(s.systemWatts))"]
+                    "system power \(fmt.watts(s.systemWatts))"] + accessories
         }
         return [
             "charge       \(s.percentage.map { String(format: "%.0f%%", $0) } ?? "—")  charging=\(s.isCharging) plugged=\(s.isPluggedIn) full=\(s.isFullyCharged)",
@@ -248,7 +252,7 @@ public enum MetricProbe {
             "adapter      \(s.adapterName ?? "—") \(s.adapterWatts.map { "\($0)W" } ?? "")",
             "system power \(fmt.watts(s.systemWatts))",
             "low power    \(s.isLowPowerMode)   optimized-hold=\(s.isOptimizedChargingPaused)",
-        ]
+        ] + accessories
     }
 
     private static func describeThermal(_ s: ThermalSnapshot) -> [String] {
