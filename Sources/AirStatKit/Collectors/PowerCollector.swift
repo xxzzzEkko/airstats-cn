@@ -130,18 +130,23 @@ public final class PowerCollector: MetricSource {
         return accessories
     }
 
-    static func readAccessories() -> [AccessoryBattery] {
-        guard let blob = IOPSCopyPowerSourcesByType(Self.accessorySourceType)?.takeRetainedValue(),
-              let handles = IOPSCopyPowerSourcesList(blob)?.takeRetainedValue() as? [CFTypeRef]
-        else { return [] }
-        let sources = handles.compactMap {
-            IOPSGetPowerSourceDescription(blob, $0)?.takeUnretainedValue() as? [String: Any]
-        }
-        return accessories(from: sources)
+    static func readAccessories(
+        using sources: (Int32) -> [[String: Any]] = powerSources
+    ) -> [AccessoryBattery] {
+        accessories(from: sources(accessorySourceType))
     }
 
-    /// `kIOPSSourceForAccessories` in IOKit's private key header.
-    private static let accessorySourceType: Int32 = 3
+    private static func powerSources(_ type: Int32) -> [[String: Any]] {
+        guard let blob = IOPSCopyPowerSourcesByType(type)?.takeRetainedValue(),
+              let handles = IOPSCopyPowerSourcesList(blob)?.takeRetainedValue() as? [CFTypeRef]
+        else { return [] }
+        return handles.compactMap {
+            IOPSGetPowerSourceDescription(blob, $0)?.takeUnretainedValue() as? [String: Any]
+        }
+    }
+
+    /// IOPowerSourcesPrivate.h: kIOPSSourceForAccessories. 3 selects internal batteries and UPS.
+    private static let accessorySourceType: Int32 = 4
 
     /// Folds the accessory sources into one accessory per device.
     ///
